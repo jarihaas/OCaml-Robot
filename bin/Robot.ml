@@ -10,9 +10,9 @@ class robot_obj =
     val mutable p4          = (0.0, 0.0)
     val mutable p5          = (0.0, 0.0)
 
-    val mutable theta1      = 0.0
-    val mutable theta2      = 0.0
-    val mutable theta3      = 0.0
+    val mutable epsilon     = 0.0
+    val mutable iota        = 0.0
+    val mutable omega       = 0.0
 
     val mutable alpha       = 0.0
     val mutable beta        = 0.0
@@ -27,20 +27,22 @@ class robot_obj =
     val         base_clr    = rgb 0x22 0x22 0x22
     val         gripper_clr = rgb 0x11 0x11 0x11
 
-    method draw_arm t =
-      clear_graph ();
+    method move_arm t =
 
       (* Angulos *)
-      theta1  <- Utility.deg2rad (60.0  +. 25.0 *. sin t);
-      theta2  <- Utility.deg2rad (-50.0 +. 35.0 *. sin (1.5 *. t));
-      theta3  <- Utility.deg2rad (-20.0 -. 20.0 *. sin (3.0 *. t));
-      alpha   <- theta1 +. theta2;
-      beta    <- alpha +. theta3;
+      epsilon <- Utility.deg2rad (60.0  +. 25.0 *. sin t);
+      iota    <- Utility.deg2rad (-50.0 +. 35.0 *. sin (1.5 *. t));
+      omega   <- Utility.deg2rad (-20.0 -. 20.0 *. sin (3.0 *. t));
+      alpha   <- epsilon +. iota;
+      beta    <- alpha +. omega;
+
+    method draw_arm =
+      clear_graph ();
 
       (* Pontos *)
       p0      <- (0.0, 1.5);
-      p1      <- (fst p0 +. l1 *. cos theta1,
-                 snd p0 +. l1 *. sin theta1 );
+      p1      <- (fst p0 +. l1 *. cos epsilon,
+                 snd p0 +. l1 *. sin epsilon );
       p2      <- (fst p1 +. l2 *. cos alpha,
                  snd p1 +. l2 *. sin alpha );
       p3      <- (fst p2 +. grip_length *. cos beta,
@@ -78,9 +80,9 @@ class robot_obj =
     method get_p3     = p3
     method get_p4     = p4
 
-    method get_theta1 = theta1 *. 100.
-    method get_theta2 = theta2 *. 100.
-    method get_theta3 = theta3 *. 100.
+    method get_epsilon = epsilon *. 100.
+    method get_iota = iota *. 100.
+    method get_omega = omega *. 100.
     method get_alpha  = alpha  *. 100.
     method get_beta   = beta   *. 100.
   end
