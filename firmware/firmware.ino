@@ -2,11 +2,10 @@
 
 MR1 robo;
 
-float P0[4] = {164, 226, 68, -64}; 
+float P0[4] = {X0,  Y0, Z0, R0};
 float P1[4] = {192, -210, 172, -2}; 
 
 char receivedChar;
-boolean newData = false;
 
 void setup() {
     Serial.begin(115200);
@@ -16,7 +15,6 @@ void setup() {
 
 void loop() {
     recvOneChar();
-    showNewData();
 }
 
 void recvOneChar() {
@@ -32,11 +30,5 @@ void recvOneChar() {
             robo.checarTemp();
             delay(3000);
         }
-    }
-}
-
-void showNewData() {
-    if (newData == true) {
-        newData = false;
     }
 }
